@@ -1,6 +1,6 @@
 services:
   db:
-    image: postgres:17.4-alpine
+    image: pgvector/pgvector:pg17
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-listas_rostros}
       POSTGRES_USER: ${POSTGRES_USER:-listas_rostros}
@@ -19,6 +19,7 @@ services:
     ports: ["8000:8000"]
     depends_on:
       db: { condition: service_healthy }
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
   web:
     build: ./apps/web
     ports: ["5173:80"]

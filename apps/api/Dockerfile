@@ -1,4 +1,4 @@
-FROM python:3.11.11-slim
+FROM python:3.12-slim
 WORKDIR /app
 COPY pyproject.toml uv.lock ./
 RUN pip install --no-cache-dir uv==0.6.14 && uv sync --frozen --no-dev

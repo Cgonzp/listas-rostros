@@ -11,3 +11,6 @@ api-check:
 
 web-build:
 	cd apps/web && pnpm install --frozen-lockfile && pnpm build
+
+migrate:
+	docker compose exec api alembic upgrade head
