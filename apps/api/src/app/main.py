@@ -16,7 +16,9 @@ from app.domain.errors import DomainError, TooManyAttempts
 from app.routers.auth import router as auth_router
 from app.routers.courses import router as courses_router
 from app.routers.health import router as health_router
+from app.routers.privacy import router as privacy_router
 from app.routers.recognition import router as recognition_router
+from app.routers.reports import router as reports_router
 
 
 def create_app(
@@ -56,6 +58,8 @@ def create_app(
     application.include_router(auth_router, prefix="/auth", tags=["auth"])
     application.include_router(courses_router, tags=["courses"])
     application.include_router(recognition_router, tags=["recognition", "attendance"])
+    application.include_router(reports_router, tags=["reports"])
+    application.include_router(privacy_router, tags=["privacy"])
     return application
 
 

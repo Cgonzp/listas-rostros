@@ -25,6 +25,7 @@ class Settings(BaseSettings):
     models_dir: Path = Path("/app/models")
     recognition_threshold: float | None = None
     recognition_margin: float = 0.05
+    retention_days: int = 365
 
 
 settings = Settings()

@@ -19,12 +19,13 @@ services:
       RECOGNIZER: ${RECOGNIZER:-fake}
       MODELS_DIR: /app/models
       RECOGNITION_THRESHOLD: ${RECOGNITION_THRESHOLD:-}
+      RETENTION_DAYS: ${RETENTION_DAYS:-365}
     volumes:
       - ./models:/app/models:ro
     ports: ["8000:8000"]
     depends_on:
       db: { condition: service_healthy }
-    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
   web:
     build: ./apps/web
     ports: ["5173:80"]
