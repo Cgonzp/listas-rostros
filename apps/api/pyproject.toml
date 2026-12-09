@@ -25,7 +25,7 @@ select = ["E", "F", "I", "UP", "B", "ANN", "S", "PT", "RUF"]
 ignore = ["S101"]
 
 [tool.mypy]
-python_version = "3.11"
+python_version = "3.12"
 strict = true
 mypy_path = "src"
 warn_unreachable = true
