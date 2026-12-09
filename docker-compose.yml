@@ -16,6 +16,11 @@ services:
     build: ./apps/api
     environment:
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-listas_rostros}:${POSTGRES_PASSWORD:-change-me}@db:5432/${POSTGRES_DB:-listas_rostros}
+      RECOGNIZER: ${RECOGNIZER:-fake}
+      MODELS_DIR: /app/models
+      RECOGNITION_THRESHOLD: ${RECOGNITION_THRESHOLD:-}
+    volumes:
+      - ./models:/app/models:ro
     ports: ["8000:8000"]
     depends_on:
       db: { condition: service_healthy }

@@ -10,6 +10,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session as DbSession
 
 from app.adapters.clock import Clock
+from app.adapters.face_recognizer import FaceRecognizer
 from app.config import settings
 from app.db.base import User, UserSession
 from app.domain.errors import AuthError, PermissionDenied
@@ -31,6 +32,11 @@ def get_db(request: Request) -> Generator[DbSession, None, None]:
 def get_clock(request: Request) -> Clock:
     """Provee el reloj configurado en la instancia de aplicación."""
     return cast(Clock, request.app.state.clock)
+
+
+def get_recognizer(request: Request) -> FaceRecognizer:
+    """Provee el reconocedor configurado o inyectado para pruebas."""
+    return cast(FaceRecognizer, request.app.state.recognizer)
 
 
 def get_current_session(

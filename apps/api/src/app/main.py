@@ -8,20 +8,30 @@ from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session as DbSession
 
 from app.adapters.clock import Clock, SystemClock
+from app.adapters.face_recognizer import FaceRecognizer
+from app.adapters.recognizer_factory import build_recognizer
+from app.config import Settings, settings
 from app.db.session import SessionLocal
 from app.domain.errors import DomainError, TooManyAttempts
 from app.routers.auth import router as auth_router
 from app.routers.courses import router as courses_router
 from app.routers.health import router as health_router
+from app.routers.recognition import router as recognition_router
 
 
 def create_app(
-    *, clock: Clock | None = None, session_factory: Callable[[], DbSession] | None = None
+    *,
+    clock: Clock | None = None,
+    session_factory: Callable[[], DbSession] | None = None,
+    recognizer: FaceRecognizer | None = None,
+    app_settings: Settings = settings,
 ) -> FastAPI:
     """Construye la API con reloj y sesiones inyectables."""
     application = FastAPI(title="listas-rostros API", version="0.2.0")
     application.state.clock = clock or SystemClock()
     application.state.session_factory = session_factory or SessionLocal
+    application.state.recognizer = recognizer or build_recognizer(app_settings)
+    application.state.settings = app_settings
     application.add_middleware(
         CORSMiddleware,
         allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
@@ -45,6 +55,7 @@ def create_app(
     application.include_router(health_router)
     application.include_router(auth_router, prefix="/auth", tags=["auth"])
     application.include_router(courses_router, tags=["courses"])
+    application.include_router(recognition_router, tags=["recognition", "attendance"])
     return application
 
 

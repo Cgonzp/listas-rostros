@@ -51,3 +51,15 @@ class TooManyAttempts(DomainError):
     def __init__(self, detail: str, retry_after: int) -> None:
         super().__init__(detail)
         self.retry_after = retry_after
+
+
+class NoFaceDetectedError(DomainError):
+    """La imagen no contiene un rostro detectable con confianza suficiente."""
+
+    status_code = 422
+
+
+class MultipleFacesDetectedError(DomainError):
+    """La imagen contiene más de un rostro detectable."""
+
+    status_code = 422

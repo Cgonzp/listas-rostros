@@ -13,7 +13,8 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from app.adapters.clock import FakeClock
-from app.config import settings
+from app.adapters.fake_recognizer import FakeRecognizer
+from app.config import Settings, settings
 from app.db.base import StudentProfile, User
 from app.db.session import SessionLocal, engine
 from app.main import create_app
@@ -83,7 +84,14 @@ def db_session(clear_database: None) -> Generator[Session, None, None]:
 def client(fake_clock: FakeClock, db_session: Session) -> Generator[TestClient, None, None]:
     """Cliente HTTP con el reloj de prueba inyectado."""
     del db_session
-    with TestClient(create_app(clock=fake_clock)) as test_client:
+    test_settings = Settings(
+        database_url=settings.database_url,
+        recognition_threshold=0.2,
+        recognition_margin=0.05,
+    )
+    with TestClient(
+        create_app(clock=fake_clock, recognizer=FakeRecognizer(), app_settings=test_settings)
+    ) as test_client:
         yield test_client
 
 
