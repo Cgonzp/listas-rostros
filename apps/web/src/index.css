@@ -1,0 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { font-family: 'DM Sans', sans-serif; color: #193530; background: #f4f7f3; font-synthesis: none; text-rendering: optimizeLegibility; }
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; background: radial-gradient(ellipse at 80% 10%, #e0eee4 0, transparent 38%), #f4f7f3; }
+.shell { width: min(1120px, calc(100% - 48px)); margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; }
+.brand { display: flex; align-items: center; gap: 12px; padding: 30px 0; font-weight: 700; letter-spacing: -.03em; }
+.brand-mark { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 12px; color: white; background: #246b55; font: 700 13px Manrope, sans-serif; }
+.hero { margin: auto 0; max-width: 680px; padding: 70px 0 130px; }
+.eyebrow { color: #31745c; font-size: 12px; font-weight: 700; letter-spacing: .16em; }
+h1 { max-width: 630px; margin: 20px 0; font: 800 clamp(42px, 7vw, 76px)/1.05 Manrope, sans-serif; letter-spacing: -.065em; }
+.intro { max-width: 540px; color: #61736d; font-size: 18px; line-height: 1.7; }
+.status { display: inline-flex; margin-top: 28px; padding: 12px 16px; border: 1px solid #d9e3dc; border-radius: 12px; background: #fff; color: #61736d; font-size: 14px; }
+.status-ok { color: #246b55; background: #e9f5ec; border-color: #cce5d2; }
+.status-error { color: #a23f35; background: #fff0ed; border-color: #f2d2cb; }
+footer { padding: 24px 0; border-top: 1px solid #dce5dd; color: #71817a; font-size: 13px; }

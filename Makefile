@@ -1,0 +1,13 @@
+.PHONY: up down api-check web-build
+
+up:
+	docker compose up --build
+
+down:
+	docker compose down
+
+api-check:
+	cd apps/api && uv run --locked ruff check . && uv run --locked mypy src tests && uv run --locked pytest
+
+web-build:
+	cd apps/web && pnpm install --frozen-lockfile && pnpm build
